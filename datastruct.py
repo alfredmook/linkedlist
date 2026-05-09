@@ -16,7 +16,7 @@ class Node:
 
     Attributes
         - next: Node | None
-          The next node in the linkedlist, or None if the node is the tail.
+        The next node in the linkedlist, or None if the node is the tail.
 
     Methods
         - get() -> data
@@ -24,8 +24,9 @@ class Node:
     """
 
     def __init__(self, data: tuple[int, int]):
-        # Replace the line below with your code
-        raise NotImplementedError
+        self.data = data
+        self.next = None
+
 
     def __repr__(self) -> str:
         return f'Node({self.get()})'
@@ -39,8 +40,7 @@ class Node:
         Return
             tuple[int, int]
         """
-        # Replace the line below with your code
-        raise NotImplementedError
+        return self.data
 
 
 class LinkedList:
@@ -75,9 +75,15 @@ class LinkedList:
         Return
             length of linkedlist as an integer (zero or positive)
         """
-        # Replace the line below with your code
-        raise NotImplementedError
-
+        current_node = self._head
+        if current_node is None:
+            return 0
+        length = 1
+        while current_node.next is not None:
+            length += 1
+            current_node = current_node.next
+        return length
+            
     def get(self, n: int) -> tuple[int, int]:
         """Returns item at n-th node.
 
@@ -89,10 +95,14 @@ class LinkedList:
             item
 
         Raises
-            IndexError if n > length
+            IndexError if n >= length
         """
-        # Replace the line below with your code
-        raise NotImplementedError
+        if n >= self.length():
+            raise IndexError
+        current_node = self._head
+        for i in range(n):
+            current_node = current_node.next
+        return current_node.get()
 
     def insert(self, n: int, item: tuple[int, int]) -> None:
         """Insert item into linkedlist at position n.
@@ -107,8 +117,21 @@ class LinkedList:
         Raises
             IndexError if n > length
         """
-        # Replace the line below with your code
-        raise NotImplementedError
+        if n > self.length():
+            raise IndexError
+        elif n == 0:
+            next_node = self._head
+            self._head = Node(item)
+            self._head.next = next_node
+        elif n == self.length():
+            self.append(item)
+        else:
+            current_node = self._head
+            for i in range(n-1):
+                current_node = current_node.next
+            new_node = Node(item)
+            new_node.next = current_node.next
+            current_node.next = new_node
 
     def append(self, item: tuple[int, int]) -> None:
         """Append item at the end of linkedlist.
@@ -120,8 +143,13 @@ class LinkedList:
         Returns
             None
         """
-        # Replace the line below with your code
-        raise NotImplementedError
+        if self._head is None:
+            self._head = Node(item)
+        else:
+            current = self._head
+            while current.next is not None:
+                current = current.next
+            current.next = Node(item)
 
     def delete(self, n: int) -> None:
         """Delete n-th item from linkedlist.
@@ -133,8 +161,15 @@ class LinkedList:
         Raises
             IndexError if n > length
         """
-        # Replace the line below with your code
-        raise NotImplementedError
+        if n >= self.length():
+            raise IndexError
+        elif n == 0:
+            self._head = self._head.next
+        else:
+            current_node = self._head
+            for i in range(n-2):
+                current_node = current_node.next
+            current_node.next = current_node.next.next
        
     def contains(self, item: tuple[int, int]) -> bool:
         """Checks whether an item is in the linkedlist.
@@ -148,11 +183,23 @@ class LinkedList:
             True if item is found in the linkedlist,
             otherwise False
         """
-        # Replace the line below with your code
-        raise NotImplementedError
-
+        current_node = self._head
+        if current_node is None:
+            return False
+        elif current_node.get() == item:
+            return True
+        else:
+            while current_node.next is not None:
+                if current_node.get() == item:
+                    return True
+                current_node = current_node.next
+            return current_node.get() == item
 
 if __name__ == "__main__":
-    # Write any test code here and run it with
-    # `python datastruct.py`
-    pass
+    ll = LinkedList()
+    for i in range(10):
+        ll.append(Node((i,i+1)))
+    print(ll.length())
+    for i in range(10):
+        print(ll.get(i))
+
