@@ -39,8 +39,7 @@ class Stack(LinkedList):
         Returns
             None
         """
-        # Replace the line below with your code
-        raise NotImplementedError
+        super().append(item)
 
     def pop(self) -> tuple[int, int]:
         """Pops item off the top of the stack, and returns it.
@@ -54,8 +53,12 @@ class Stack(LinkedList):
         Raises
             Empty - if stack is already empty
         """
-        # Replace the line below with your code
-        raise NotImplementedError
+        if self._head is None:
+            raise IsEmptyError
+        length = super().length() - 1
+        value = super().get(length)
+        super().delete(length)
+        return value
 
 
 # Queue can also inherit from Array
@@ -83,8 +86,7 @@ class Queue(LinkedList):
         Returns
             None
         """
-        # Replace the line below with your code
-        raise NotImplementedError
+        super().append(item)
 
     def dequeue(self) -> tuple[int, int]:
         """Dequeues item from the front of the queue, and returns it.
@@ -98,8 +100,11 @@ class Queue(LinkedList):
         Raises
             Empty - if queue is already empty
         """
-        # Replace the line below with your code
-        raise NotImplementedError
+        if self._head == None:
+            raise IsEmptyError
+        value = super().get(0)
+        super().delete(0)
+        return value
 
 
 if __name__ == "__main__":

@@ -6,7 +6,12 @@ This module defines the CircularQueue data type
 """
 ############################### 72 chars ###############################
 
+class IsEmptyError(Exception):
+    "Data Structure is full -meng pin💔💔💔"
 
+class IsFullError(Exception):
+    "Data Structure is empty -alfred 😭"
+    
 class CircularQueue:
     """Circular Queue implemented as Array.
 
@@ -20,8 +25,9 @@ class CircularQueue:
 
     def __init__(self, size: int):
         self.size = size
-        # Delete the line below and write your code here
-        raise NotImplementedError("__init__ not implemented")
+        self.head = -1
+        self.tail = 0
+        self.circle = [None] * self.size
 
     def __repr__(self) -> str:
         return f"CircularQueue({self.size})"
@@ -36,8 +42,16 @@ class CircularQueue:
         Return
             None
         """
-        # Delete the line below and write your code here
-        raise NotImplementedError("enqueue not implemented")
+        if self.head == -1:
+            self.head = 0
+        if self.tail == -1: #CQ is full
+            raise PinPin("nuh uh") 
+        else:
+            self.circle.insert(self.tail, item)
+            self.tail = (self.tail + 1) % self.size
+            if self.tail == self.head: #CQ is full
+                self.tail = -1
+
 
     def dequeue(self) -> tuple[int, int]:
         """Return the item at the head of the queue.
@@ -48,8 +62,12 @@ class CircularQueue:
         Return
             item
         """
-        # Delete the line below and write your code here
-        raise NotImplementedError("dequeue not implemented")
+        if self.head == -1:
+           raise PinPin
+        value = self.circle.pop(self.head)
+        if (self.head + 1) % self.size == self.tail: # 1 element left
+            self.head = -1
+        return value
 
 
 if __name__ == "__main__":

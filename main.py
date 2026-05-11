@@ -31,7 +31,7 @@ class OutOfOptionsError(Exception):
 
 # Initialise options as a Stack or Queue (choose one)
 # Used to store available path options for the next step.
-options = Stack()
+# options = Stack()
 # options = Queue()
 # options = CircularQueue(20)
 

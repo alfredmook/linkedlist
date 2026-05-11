@@ -98,7 +98,7 @@ class LinkedList:
             IndexError if n >= length
         """
         if n >= self.length():
-            raise IndexError
+            raise IndexError("n >= length")
         current_node = self._head
         for i in range(n):
             current_node = current_node.next
@@ -118,7 +118,7 @@ class LinkedList:
             IndexError if n > length
         """
         if n > self.length():
-            raise IndexError
+            raise IndexError("n > length")
         elif n == 0:
             next_node = self._head
             self._head = Node(item)
@@ -161,14 +161,14 @@ class LinkedList:
         Raises
             IndexError if n > length
         """
-        if n >= self.length():
-            raise IndexError
+        if n > self.length():
+            raise IndexError("n > length")
         elif n == 0:
             self._head = self._head.next
         else:
-            current_node = self._head
-            for i in range(n-2):
-                current_node = current_node.next
+            current_node = self._head # 0th item
+            for i in range(n-1):
+                current_node = current_node.next #loops until the item before
             current_node.next = current_node.next.next
        
     def contains(self, item: tuple[int, int]) -> bool:
@@ -195,6 +195,7 @@ class LinkedList:
                 current_node = current_node.next
             return current_node.get() == item
 
+
 if __name__ == "__main__":
     ll = LinkedList()
     for i in range(10):
@@ -202,4 +203,3 @@ if __name__ == "__main__":
     print(ll.length())
     for i in range(10):
         print(ll.get(i))
-
